@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#  Copyright (c) 2012-2021, Stiftung für junge Auslandschweizer. This file is part of
+#  Copyright (c) 2012-2026, Stiftung für junge Auslandschweizer. This file is part of
 #  hitobito_sjas and licensed under the Affero General Public License version 3
 #  or later. See the COPYING file at the top-level directory or at
 #  https://github.com/hitobito/hitobito_sjas.
@@ -27,7 +27,7 @@ describe Event::ParticipationContactData do
       event.update!(required_contact_attrs: ['place_of_origin'])
 
       expect(contact_data).not_to be_valid
-      expect(contact_data.errors.details).to eq(place_of_origin: [error: 'muss ausgefüllt werden'])
+      expect(contact_data.errors[:place_of_origin]).to eq ['muss ausgefüllt werden']
     end
 
     it 'allows blank value for optional place of origin' do
@@ -54,7 +54,7 @@ describe Event::ParticipationContactData do
           event.update!(required_contact_attrs: ["language_skill_#{lang}"])
 
           expect(contact_data).not_to be_valid
-          expect(contact_data.errors.details).to eq(:"language_skill_#{lang}" => [error: 'muss ausgefüllt werden'])
+          expect(contact_data.errors[:"language_skill_#{lang}"]).to eq ['muss ausgefüllt werden']
         end
 
         it "allows blank value for optional language_skill_#{lang}" do
