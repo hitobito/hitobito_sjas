@@ -1,3 +1,5 @@
+// stylelint-disable scss/no-global-function-names
+// stylelint-disable no-descending-specificity
 //  Copyright (c) 2012-2020, Stiftung für junge Auslandschweizer. This file is part of
 //  hitobito_sjas and licensed under the Affero General Public License version 3
 //  or later. See the COPYING file at the top-level directory or at
@@ -64,6 +66,7 @@ a.btn,
 }
 
 #page-header {
+  // stylelint-disable-next-line no-duplicate-selectors
   & > a {
     color: $sjas-gray-3;
   }
