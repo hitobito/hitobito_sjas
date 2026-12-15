@@ -1,14 +1,16 @@
--#  Copyright (c) 2012-2020, Stiftung für junge Auslandschweizer. This file is part of
+-#  Copyright (c) 2012-2026, Stiftung für junge Auslandschweizer. This file is part of
 -#  hitobito_sjas and licensed under the Affero General Public License version 3
 -#  or later. See the COPYING file at the top-level directory or at
 -#  https://github.com/hitobito/hitobito_sjas.
 
 = field_set_tag do
-  = f.labeled_input_field(:place_of_origin) if event.show_contact_attr?(:place_of_origin)
+  = contact_data_field(f, :place_of_origin, event:) { f.labeled_input_field(:place_of_origin) }
 
 = field_set_tag do
   - %w(de fr it en es).each do |l|
-    = f.labeled("language_skill_#{l}") do
-      - possible_person_language_skills.each do |key, value|
-        = f.inline_radio_button("language_skill_#{l}", key, value)
-  = f.labeled_input_fields :other_native_language
+    = contact_data_field(f, :"language_skill_#{l}", event:) do
+      = f.labeled("language_skill_#{l}") do
+        - possible_person_language_skills.each do |key, value|
+          = f.inline_radio_button("language_skill_#{l}", key, value)
+  = contact_data_field(f, :other_native_language, event:) do
+    = f.labeled_input_fields :other_native_language
