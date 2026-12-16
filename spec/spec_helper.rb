@@ -17,4 +17,12 @@ Dir[HitobitoSjas::Wagon.root.join('spec/support/**/*.rb')].sort.each { |f| requi
 
 RSpec.configure do |config|
   config.fixture_paths = [File.expand_path('../fixtures', __FILE__)]
+
+  config.seeds << {
+    paths: [
+      Rails.root.join("db", "seeds"),
+      HitobitoSjas::Wagon.root.join("db", "seeds")
+    ],
+    filter: /custom_contents/
+  }
 end
