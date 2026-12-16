@@ -9,22 +9,6 @@ module Sjas::Event::ParticipationMailer
   CONTENT_CAMP_CONFIRMATION = "event_application_camp_confirmation"
   CONTENT_WAITING_LIST = "event_application_waiting_list"
 
-  def confirmation(participation)
-    @participation = participation
-    @include_answers = true
-
-    filename = Export::Pdf::Participation.filename(participation)
-    attachments[filename] = Export::Pdf::Participation.render(participation)
-
-    content = if participation.event.is_a?(Event::Camp)
-      CONTENT_CAMP_CONFIRMATION
-    else
-      ::Event::ParticipationMailer::CONTENT_CONFIRMATION
-    end
-
-    compose(person, content)
-  end
-
   def waiting_list(participation)
     @participation = participation
 
@@ -32,6 +16,14 @@ module Sjas::Event::ParticipationMailer
   end
 
   private
+
+  def confirmation_content_key
+    if event.is_a?(Event::Camp)
+      CONTENT_CAMP_CONFIRMATION
+    else
+      ::Event::ParticipationMailer::CONTENT_CONFIRMATION
+    end
+  end
 
   def placeholder_camp_name
     event.name

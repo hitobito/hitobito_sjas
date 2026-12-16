@@ -10,36 +10,36 @@ require "spec_helper"
 describe Event::ParticipationMailer do
   let(:person) { people(:leader) }
   let(:participation) { Fabricate(:event_participation, event: event, participant: person) }
+  let(:mail) { Event::ParticipationMailer.confirmation(participation) }
+  let(:pdf_text) { PDF::Inspector::Text.analyze(mail.parts.second.body.raw_source).strings.join(" ") }
 
   context "in camp" do
     let(:event) { events(:top_camp) }
 
-    before do
-      SeedFu.quiet = true
-      SeedFu.seed [HitobitoSjas::Wagon.root.join('db', 'seeds')]
-    end
-
     it "handles nil birthday" do
       person.update(birthday: nil)
-      mail = Event::ParticipationMailer.confirmation(participation)
       expect { mail.parts.first.body }.not_to raise_error
     end
   end
 
-  context "in event" do
+  context "confirmation" do
     let(:event) { Fabricate(:event) }
 
-    before do
-      SeedFu.quiet = true
-      SeedFu.seed [Rails.root.join("db", "seeds")]
-    end
+    it "does not render application answers and additional_information" do
+      question = participation.event.questions.create!(question: "Are you showing up?")
+      participation.answers.find_by!(question:).update!(answer: "No I'm not showing up")
+      participation.update!(additional_information: "I'm not showing up")
 
-    it "contains the application answers" do
-      question = event.questions.create!(question: "Shoe size?", required: false)
-      participation.answers.find_or_initialize_by(question:).update!(answer: "42")
-
-      mail = Event::ParticipationMailer.confirmation(participation)
-      expect(mail.parts.first.body).to include("Shoe size?: 42")
+      expect(mail.parts.first.body).not_to include(
+        "I'm not showing up",
+        "Are you showing up?",
+        "No I'm not showing up"
+      )
+      expect(pdf_text).not_to include(
+        "I'm not showing up",
+        "Are you showing up?",
+        "No I'm not showing up"
+      )
     end
   end
 end
