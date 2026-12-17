@@ -1,13 +1,13 @@
 [main]
 host = https://www.transifex.com
 
-[o:hitobito:p:hitobito_sjas:r:models-sjas-de-yml]
+[o:hitobito:p:hitobito_sjas:r:3aa01165f997d2b671e0ec66c32a6952]
 file_filter  = config/locales/models.sjas.<lang>.yml
 source_file  = config/locales/models.sjas.de.yml
 source_lang  = de
 minimum_perc = 0
 
-[o:hitobito:p:hitobito_sjas:r:views-sjas-de-yml]
+[o:hitobito:p:hitobito_sjas:r:618d07e2b87249dfb046795af6948c5c]
 file_filter  = config/locales/views.sjas.<lang>.yml
 source_file  = config/locales/views.sjas.de.yml
 source_lang  = de
